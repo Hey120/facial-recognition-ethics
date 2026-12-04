@@ -108,7 +108,7 @@
     footer li { margin-bottom: 6px; }
 
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
+    @media print { .reveal { opacity: 1 !important; transform: none !important; } }
 
     @media (max-width: 860px) {
       .impl-grid, .lens-grid, .verdicts, .scale-wrap { grid-template-columns: 1fr; }
