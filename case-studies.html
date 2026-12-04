@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -108,7 +108,7 @@
     footer li { margin-bottom: 6px; }
 
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    @media print { .reveal { opacity: 1 !important; transform: none !important; } }
+    .reveal.visible { opacity: 1; transform: none; }
 
     @media (max-width: 860px) {
       .impl-grid, .lens-grid, .verdicts, .scale-wrap { grid-template-columns: 1fr; }
@@ -196,7 +196,7 @@
             <span class="kind">Built-in risk</span>
             <h3>Data you can't reset</h3>
             <p>If a database of faceprints gets hacked or misused, there's no "change your password" option. Your face is permanent.</p>
-          </div>
+        
     </section>
 
     <!-- ================= THE TWO LENSES ================= -->
