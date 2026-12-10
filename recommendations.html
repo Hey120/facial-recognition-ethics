@@ -71,6 +71,11 @@
     .social-sec .eyebrow { color: var(--gold); }
     .policy-sec .eyebrow { color: var(--purple); }
 
+    .rec .ethical-link { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .ethical-link strong { color: var(--text); }
+    .ethics-summary .rec { border-top: 3px solid var(--gold); }
+    .ethics-summary .rec + .rec { border-top-color: var(--accent-2); }
+
     /* EXAMPLE BOX */
     .example { margin-top: 28px; background: rgba(169,139,255,.08); border: 1px solid var(--purple); border-radius: var(--radius); padding: 24px; }
     .example h3 { color: var(--purple); }
@@ -164,6 +169,31 @@
       </div>
     </header>
 
+    <!-- ================= ETHICAL BASIS ================= -->
+    <section class="ethics-summary" style="padding-top:10px;">
+      <div class="wrap">
+        <div class="narrow">
+          <span class="eyebrow">From analysis to action</span>
+          <h2>How our ethical analysis shapes our recommendations</h2>
+          <p>In our <a href="ethics.html">ethical analysis</a>, we concluded that facial recognition is not automatically good or bad. How it is designed, who controls it, and what happens when it makes a mistake all matter. We use both lenses to decide which uses should be allowed, restricted, or avoided.</p>
+        </div>
+        <div class="rec-grid">
+          <div class="rec">
+            <h3 style="color:var(--gold);">Utilitarianism: reduce harm</h3>
+            <p>Face ID offers convenience and security with relatively limited harm. Rite Aid's false alerts, discrimination and loss of trust outweighed its potential theft-prevention benefits. This is why we recommend accuracy testing, independent evidence, employee training and ongoing audits (recommendations 2–4, 6–7 and 12).</p>
+          </div>
+          <div class="rec">
+            <h3 style="color:var(--accent-2);">Rights-based ethics: protect individual rights</h3>
+            <p>Unlike Face ID, Rite Aid did not give customers a meaningful choice. Even a perfectly accurate system would not solve that problem. This is why we recommend consent, control over biometric data, a way to challenge decisions and limits on public surveillance (recommendations 1, 5, 8–11).</p>
+          </div>
+        </div>
+        <div class="example">
+          <h3>Our decision rule: rights first, then benefits</h3>
+          <p>Allow voluntary, privacy-preserving verification such as Face ID, with a non-biometric alternative. Avoid covert retail identification like Rite Aid's system, even if its accuracy improves. Restrict police identification to justified, narrowly defined uses with independent evidence and oversight. If a use cannot protect rights or demonstrate that its benefits outweigh its harms compared with less intrusive alternatives, it should not be deployed.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= TECH ================= -->
     <section id="tech" class="alt tech-sec">
       <div class="wrap">
@@ -176,25 +206,29 @@
           <div class="rec">
             <span class="num">1</span>
             <h3>Keep face data on the device when possible</h3>
-            <p>Face ID proves this works. If your faceprint never leaves your phone, it can't end up in a giant database or get leaked in a hack.</p>
+            <p>Store encrypted face templates locally when possible. If storage elsewhere is necessary, limit access and retention, and delete templates when no longer needed.</p>
+            <p class="ethical-link"><strong>Both lenses:</strong> Face ID illustrates how local storage supports privacy and control while reducing the potential harm of a centralized data breach.</p>
             <span class="fixes">Fixes: data you can't reset, privacy</span>
           </div>
           <div class="rec">
             <span class="num">2</span>
             <h3>Test for bias before and after launch</h3>
-            <p>Companies should test their systems on different races, genders, and ages, and keep testing after rollout. Rite Aid didn't properly test its system at all.</p>
+            <p>Measure false positive and false negative rates across demographic groups and real-world conditions before deployment and regularly afterward. Set acceptable error limits in advance and suspend use when those limits are not met.</p>
+            <p class="ethical-link"><strong>Both lenses:</strong> Unequal errors, as discussed in our bias and Rite Aid analysis, increase overall harm and undermine the right to fair treatment.</p>
             <span class="fixes">Fixes: bias, unequal harm</span>
           </div>
           <div class="rec">
             <span class="num">3</span>
             <h3>Refuse blurry or low-quality images</h3>
-            <p>If a photo is too blurry, the system should say "can't tell" instead of guessing. Bad photos were a huge reason Rite Aid had so many false alerts.</p>
+            <p>Reject images below a validated quality threshold and return an inconclusive result rather than guessing. Never treat poor-quality matches as reliable evidence.</p>
+            <p class="ethical-link"><strong>Utilitarianism:</strong> Rite Aid's low-quality images contributed to false alerts. Rejecting unreliable inputs helps prevent avoidable accusations and harm.</p>
             <span class="fixes">Fixes: false matches</span>
           </div>
           <div class="rec">
             <span class="num">4</span>
             <h3>Show how confident the match is</h3>
-            <p>Instead of just saying "MATCH," systems should show a confidence score and clearly warn that it's a possible lead, not proof.</p>
+            <p>Clearly label results as possible leads, explain what confidence scores mean, and warn users that a high score is not proof of identity.</p>
+            <p class="ethical-link"><strong>Utilitarianism:</strong> Reducing overtrust in automated results helps prevent the harmful actions we identified in the Rite Aid and police examples.</p>
             <span class="fixes">Fixes: people trusting the machine too much</span>
           </div>
         </div>
@@ -212,26 +246,30 @@
         <div class="rec-grid reveal">
           <div class="rec">
             <span class="num">5</span>
-            <h3>Tell people when they're being scanned</h3>
-            <p>Clear signs at the entrance at the very least. Better yet, ask for consent. People deserve to know before their face gets compared to a list.</p>
+            <h3>Require informed consent and real choice</h3>
+            <p>For voluntary commercial uses, require clear notice and informed opt-in consent before collecting face data. Provide an equivalent non-biometric option and allow people to withdraw consent.</p>
+            <p class="ethical-link"><strong>Rights-based ethics:</strong> Face ID gives users a choice, while Rite Aid did not. Notice alone does not replace meaningful consent, even if a system is accurate.</p>
             <span class="fixes">Fixes: no consent, no warning</span>
           </div>
           <div class="rec">
             <span class="num">6</span>
-            <h3>A human must double-check every match</h3>
-            <p>No one should get searched, kicked out, or arrested just because a computer said so. A trained person should review the match and look for other evidence first.</p>
+            <h3>Require human review and independent evidence</h3>
+            <p>Require a trained reviewer and independent supporting evidence before any consequential action based on a match. Never search, exclude or arrest someone solely because an algorithm flagged them.</p>
+            <p class="ethical-link"><strong>Both lenses:</strong> The police and Rite Aid analyses show how false matches can cause severe harm and violate the rights of innocent people.</p>
             <span class="fixes">Fixes: false accusations, wrongful arrests</span>
           </div>
           <div class="rec">
             <span class="num">7</span>
             <h3>Train the employees who use it</h3>
-            <p>Workers need to understand that these systems make mistakes, especially with certain groups, and know what to do (and not do) when they get an alert.</p>
+            <p>Train employees to recognize bias, understand uncertainty, document decisions and avoid acting on alerts without independent evidence. Check regularly that staff follow these procedures.</p>
+            <p class="ethical-link"><strong>Utilitarianism:</strong> Rite Aid shows that human involvement alone is not enough. Proper training reduces preventable harm from automation bias.</p>
             <span class="fixes">Fixes: overtrusting the system</span>
           </div>
           <div class="rec">
             <span class="num">8</span>
             <h3>Give people a way to fight back</h3>
-            <p>If you're wrongly flagged, you should be able to find out why, challenge it, and get your face removed from the database.</p>
+            <p>Provide an accessible process to learn why a person was flagged, request human review, correct inaccurate records and seek deletion where appropriate. Resolve complaints promptly.</p>
+            <p class="ethical-link"><strong>Rights-based ethics:</strong> Rite Aid customers had no meaningful opportunity to challenge false matches. An appeal process protects dignity, fairness and individual control.</p>
             <span class="fixes">Fixes: no way to appeal</span>
           </div>
         </div>
@@ -245,7 +283,7 @@
           <span class="eyebrow">Level 3 · Policy &amp; law</span>
           <h2>Make the rules official</h2>
           <p>
-            Company promises only go so far. Rite Aid only stopped because the government stepped in. We think clear laws
+            Company promises only go so far. The Rite Aid case shows why government oversight and enforcement matter. We think clear laws
             are the most important piece, because they apply to everyone.
           </p>
         </div>
@@ -253,25 +291,29 @@
           <div class="rec">
             <span class="num">9</span>
             <h3>A national biometric privacy law</h3>
-            <p>The U.S. doesn't have one federal law protecting face data. We think there should be one that requires companies to get people's permission before collecting their faceprints.</p>
+            <p>We recommend a national biometric privacy standard requiring informed consent for commercial collection, purpose limits, secure storage, retention and deletion rules, and enforceable remedies.</p>
+            <p class="ethical-link"><strong>Rights-based ethics:</strong> Our analysis identifies privacy and consent as baseline protections that should not depend on a company's willingness to provide them.</p>
             <span class="fixes">Fixes: consent everywhere, not just some states</span>
           </div>
           <div class="rec">
             <span class="num">10</span>
             <h3>No arrests based only on a face match</h3>
-            <p>Detroit already agreed to this after Robert Williams' case. We think it should be the rule for every police department in the country.</p>
+            <p>Require independent corroborating evidence, documented human review and appropriate legal authorization for police use. A face match alone must never justify an arrest.</p>
+            <p class="ethical-link"><strong>Both lenses:</strong> The Robert Williams example in our ethical analysis demonstrates the personal and social costs of wrongful arrests and the importance of due process.</p>
             <span class="fixes">Fixes: wrongful arrests</span>
           </div>
           <div class="rec">
             <span class="num">11</span>
             <h3>Limit live scanning in public spaces</h3>
-            <p>Scanning crowds in real time, like on streets or at protests, should be heavily restricted, and allowed only in serious, specific situations with a judge's approval.</p>
+            <p>Prohibit routine mass identification in public spaces and at protests. Any narrowly defined exceptional use should require necessity, proportionality, appropriate judicial authorization and independent oversight.</p>
+            <p class="ethical-link"><strong>Both lenses:</strong> Our analysis of anonymity and free speech shows that widespread surveillance threatens individual freedoms and may discourage public participation, creating wider social harm.</p>
             <span class="fixes">Fixes: mass surveillance, chilling free speech</span>
           </div>
           <div class="rec">
             <span class="num">12</span>
             <h3>Independent audits and public reports</h3>
-            <p>Organizations using facial recognition should be audited by outside experts and publish how often their systems are wrong, and for whom.</p>
+            <p>Require independent audits before deployment and periodically afterward. Publish demographic error rates, complaints and harmful incidents in aggregate, and require corrective action or suspension if standards are not met.</p>
+            <p class="ethical-link"><strong>Both lenses:</strong> Audits help detect hidden bias, measure real-world harm and hold organizations accountable for protecting people's rights.</p>
             <span class="fixes">Fixes: hidden bias, no accountability</span>
           </div>
         </div>
@@ -297,13 +339,13 @@
           <h2>Fix the Rite Aid system yourself</h2>
           <p>
             Imagine you're in charge of Rite Aid's facial recognition program. Check off the changes you'd make and watch
-            how the risk of harming innocent customers goes down. (This is a simplified model we made to show the idea, not real data.)
+            how an illustrative safeguard score changes. The weights are invented for teaching purposes, not measured risk reductions.
           </p>
         </div>
 
         <div class="tool reveal">
           <div class="checks">
-            <label class="check"><input type="checkbox" data-w="15"><div><strong>Post clear signs / ask for consent</strong><span>Customers know what's happening</span></div></label>
+            <label class="check"><input type="checkbox" data-w="15"><div><strong>Require informed opt-in consent</strong><span>Customers have a meaningful choice</span></div></label>
             <label class="check"><input type="checkbox" data-w="20"><div><strong>Human reviews every match</strong><span>No action based on the computer alone</span></div></label>
             <label class="check"><input type="checkbox" data-w="15"><div><strong>Reject blurry photos</strong><span>Only clear images in the database</span></div></label>
             <label class="check"><input type="checkbox" data-w="15"><div><strong>Test for bias regularly</strong><span>Check accuracy across different groups</span></div></label>
@@ -313,11 +355,11 @@
           </div>
 
           <div class="meter-box" aria-live="polite">
-            <span class="meter-label">Risk of harming innocent people</span>
-            <div class="meter-num" id="riskNum">95%</div>
+            <span class="meter-label">Illustrative remaining concern score</span>
+            <div class="meter-num" id="riskNum">95/100</div>
             <div class="meter"><div class="meter-fill" id="riskFill"></div></div>
             <p class="meter-msg" id="riskMsg">This is basically what Rite Aid did: no consent, no checks, blurry photos.</p>
-            <p class="meter-msg" style="margin-top:14px; font-size:0.85rem;">Notice it never hits 0%. Even with every fix, some risk is still there. That's why we think some uses should just be off-limits.</p>
+            <p class="meter-msg" style="margin-top:14px; font-size:0.85rem;">This score is not a probability of harm. Even if every safeguard is selected, a real deployment must still respect rights and demonstrate net benefits.</p>
           </div>
         </div>
       </div>
@@ -417,12 +459,12 @@
       let risk = 95;
       boxes.forEach(b => { if (b.checked) risk -= Number(b.dataset.w); });
       risk = Math.max(risk, 5);
-      num.textContent = risk + '%';
+      num.textContent = risk + '/100';
       fill.style.width = risk + '%';
       let color, text;
       if (risk > 65) { color = '#ff6b4a'; text = 'This is basically what Rite Aid did: no consent, no checks, blurry photos.'; }
       else if (risk > 35) { color = '#e8c468'; text = 'Getting better, but innocent people could still get hurt.'; }
-      else { color = '#4ad6c8'; text = 'Much safer. With consent, human review, and testing, the system is far less likely to harm someone.'; }
+      else { color = '#4ad6c8'; text = 'More safeguards selected. This does not prove the system is safe or ethically acceptable.'; }
       fill.style.background = color;
       num.style.color = color;
       msg.textContent = text;
